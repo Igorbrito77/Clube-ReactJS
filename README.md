@@ -1,57 +1,68 @@
-# Equipe ReactJS
+# 👥 Organo
 
-Página para configuração de um squad de acordo com os respectivos times implementada com ReactJS.
+Página em **React** para montar times. Você preenche nome, cargo, foto e time de uma pessoa, e o card dela aparece na seção do time escolhido.
 
-<img src="/public/imagens/print_tela_1.png">
-<img src="/public/imagens/print_tela_2.png">
+Desenvolvi em agosto de 2023, para estudar React, acompanhando o curso [React: desenvolvendo com JavaScript](https://www.alura.com.br/curso-online-react-desenvolvendo-javascript), da Alura.
 
+| Formulário | Times |
+|---|---|
+| <img src="public/imagens/print_tela_1.png" width="400" alt="Página com o banner do Organo e o formulário com os campos nome, cargo, imagem e time"> | <img src="public/imagens/print_tela_2.png" width="400" alt="Cards de seis pessoas fictícias, separados nos times Front-End, Data Science e Devops, cada um com sua cor"> |
 
-## Passos para executar o projeto:
+## Como funciona
 
-Pode-se optar pela execução com **Docker** ou de forma manual com o uso do **npm**
+- São sete times, cada um com sua cor: Programação, Front-End, Data Science, Devops, UX e Design, Mobile, Inovação e Gestão.
+- Nome, cargo e time são obrigatórios. A foto é opcional e entra pelo endereço da imagem (URL).
+- Um time só aparece na página depois de receber a primeira pessoa.
+- Os cards ficam só na memória da página e somem ao recarregar.
 
-### Execução com Docker
+## Componentes
 
-Para preparar o ambiente, execute :
+A lista de pessoas fica no estado do `App` (`useState`). O formulário envia a pessoa nova para o `App`, que entrega a cada time só as pessoas dele.
 
-- `make build`
-
-Executar o comando `make run` no terminal na pasta do projeto para o Docker instalar todo o necessário
-  
-- Após a execução do comando, as dependências estarão baixadas dentro da pasta `node_modules` dentro da pasta do projeto
-- Para executar o projeto posteriormente, basta executar o comando `make server-dev` dentro da pasta do projeto
-
-
-Acessar a aplicação no endereço http://localhost:3000
-
-
-### Execução manual com o npm
-
-
-**1)** Download Git - https://git-scm.com/downloads
-
-**2)** Abrir Git Bash na pasta onde o projeto será desenvolvido e executar os comandos para baixar o projeto:
-
-```
-git config --global user.name "NOME DO USUÁRIO"
-git config --global user.email "E-MAIL DO USUÁRIO"
-git clone https://gitlab.com/lemobs-sigelu/atende/sigelu-atende-api.git
+```mermaid
+graph TD
+    App --> Banner
+    App --> Formulario
+    App --> Time
+    Formulario --> CampoTexto
+    Formulario --> ListaSuspensa
+    Formulario --> Botao
+    Time --> Colaborador
 ```
 
-**3)** Entrar na pasta do projeto
+| Componente | O que faz |
+|---|---|
+| [`Banner`](src/componentes/Banner) | Topo da página |
+| [`Formulario`](src/componentes/Formulario) | Guarda o que foi digitado e envia a pessoa nova ao `App` |
+| [`CampoTexto`](src/componentes/CampoTexto), [`ListaSuspensa`](src/componentes/ListaSuspensa), [`Botao`](src/componentes/Botao) | Campos e botão do formulário |
+| [`Time`](src/componentes/Time) | Seção de um time, com a cor e as pessoas dele |
+| [`Colaborador`](src/componentes/Colaborador) | Card com foto, nome e cargo |
 
-**4)** Instalar Node versão 16.17.0 (versão recomendada!) - https://nodejs.org/download/release/v16.17.0/
+## Como executar
 
-**5)** Executar os seguintes comandos no Git Bash para instalar as dependências necessárias, ainda na pasta do projeto:
+Precisa do [Node.js](https://nodejs.org) 16 ou mais novo (testado no 16.17 e no 24).
 
-```
+```bash
+git clone https://github.com/Igorbrito77/Clube-ReactJS.git
+cd Clube-ReactJS
 npm install
-```
-
-**6)** Executar o seguinte comando no Git Bash para iniciar a aplicação:
-
-```
 npm start
 ```
 
-Acessar a aplicação no endereço http://localhost:3000
+A página abre em http://localhost:3000.
+
+### Com Docker
+
+No Linux, com Docker e `make` instalados, dá para rodar sem instalar o Node:
+
+```bash
+make run
+```
+
+O comando cria a imagem, instala as dependências e inicia a página no mesmo endereço. Nas próximas vezes, basta `make server-dev`.
+
+## Próximos passos
+
+- Guardar os cards no navegador, para não sumirem ao recarregar
+- Editar e excluir cards
+- Publicar a página
