@@ -1,0 +1,12 @@
+name: organo
+
+services:
+  web:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      # Mudanças nestas pastas aparecem na página sem reiniciar
+      - ./src:/app/src
+      - ./public:/app/public

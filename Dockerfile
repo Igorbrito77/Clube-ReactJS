@@ -1,19 +1,14 @@
-from node:16.17.0
+FROM node:24-slim
 
-# Add código-fonte
-ADD . /app
-
-# Troca contexto para /app
+RUN mkdir /app && chown node:node /app
 WORKDIR /app
+USER node
 
+COPY --chown=node:node package.json package-lock.json ./
+RUN npm ci
 
-# Setando versão do NPM
-RUN set -x \
-    && npm i npm@8.15.0
+COPY --chown=node:node . .
 
-RUN npm install
+EXPOSE 3000
 
-#ENV TZ=America/Bahia
-
-# Define script de execução padrão
-#CMD [ "/app/entrypoint.sh" ]
+CMD ["npm", "start"]

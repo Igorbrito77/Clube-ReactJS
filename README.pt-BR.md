@@ -42,26 +42,29 @@ graph TD
 
 ## Como executar
 
-Precisa do [Node.js](https://nodejs.org) 16 ou mais novo (testado no 16.17 e no 24).
-
 ```bash
 git clone https://github.com/Igorbrito77/Clube-ReactJS.git
 cd Clube-ReactJS
-npm install
-npm start
 ```
-
-A página abre em http://localhost:3000.
 
 ### Com Docker
 
-No Linux, com Docker e `make` instalados, dá para rodar sem instalar o Node:
+Basta ter o Docker com Compose:
 
 ```bash
-make run
+docker compose up
 ```
 
-O comando cria a imagem, instala as dependências e inicia a página no mesmo endereço. Nas próximas vezes, basta `make server-dev`.
+A página abre em http://localhost:3000. As mudanças nas pastas `src` e `public` aparecem sem reiniciar. Para parar, use `docker compose down`.
+
+### Sem Docker
+
+Precisa do [Node.js](https://nodejs.org) 16 ou mais novo (testado no 16.17 e no 24). A página abre no mesmo endereço:
+
+```bash
+npm install
+npm start
+```
 
 ## Próximos passos
 
