@@ -1,23 +1,25 @@
 # 👥 Organo
 
-Página em **React** para montar times. Você preenche nome, cargo, foto e time de uma pessoa, e o card dela aparece na seção do time escolhido.
+**English** · [Português](README.pt-BR.md)
 
-Desenvolvi em agosto de 2023, para estudar React, acompanhando o curso [React: desenvolvendo com JavaScript](https://www.alura.com.br/curso-online-react-desenvolvendo-javascript), da Alura.
+A **React** page for building teams. You fill in a person's name, role, photo and team, and their card appears in the section of the chosen team.
 
-| Formulário | Times |
+I built it in August 2023 to study React, following Alura's course [React: desenvolvendo com JavaScript](https://www.alura.com.br/curso-online-react-desenvolvendo-javascript) (React: developing with JavaScript). The page is in Portuguese.
+
+| Form | Teams |
 |---|---|
-| <img src="public/imagens/print_tela_1.png" width="400" alt="Página com o banner do Organo e o formulário com os campos nome, cargo, imagem e time"> | <img src="public/imagens/print_tela_2.png" width="400" alt="Cards de seis pessoas fictícias, separados nos times Front-End, Data Science e Devops, cada um com sua cor"> |
+| <img src="public/imagens/print_tela_1.png" width="400" alt="Page with the Organo banner and the form with the name, role, image and team fields"> | <img src="public/imagens/print_tela_2.png" width="400" alt="Cards of six fictional people, split into the Front-End, Data Science and Devops teams, each with its own color"> |
 
-## Como funciona
+## How it works
 
-- São sete times, cada um com sua cor: Programação, Front-End, Data Science, Devops, UX e Design, Mobile, Inovação e Gestão.
-- Nome, cargo e time são obrigatórios. A foto é opcional e entra pelo endereço da imagem (URL).
-- Um time só aparece na página depois de receber a primeira pessoa.
-- Os cards ficam só na memória da página e somem ao recarregar.
+- There are seven teams, each with its own color: Programming, Front-End, Data Science, Devops, UX and Design, Mobile, and Innovation and Management.
+- Name, role and team are required. The photo is optional and is added by its image address (URL).
+- A team only appears on the page after it gets its first person.
+- The cards are kept only in the page's memory and disappear when you reload it.
 
-## Componentes
+## Components
 
-A lista de pessoas fica no estado do `App` (`useState`). O formulário envia a pessoa nova para o `App`, que entrega a cada time só as pessoas dele.
+The list of people is kept in the `App` state (`useState`). The form sends the new person to `App`, which gives each team only its own people.
 
 ```mermaid
 graph TD
@@ -30,17 +32,17 @@ graph TD
     Time --> Colaborador
 ```
 
-| Componente | O que faz |
+| Component | What it does |
 |---|---|
-| [`Banner`](src/componentes/Banner) | Topo da página |
-| [`Formulario`](src/componentes/Formulario) | Guarda o que foi digitado e envia a pessoa nova ao `App` |
-| [`CampoTexto`](src/componentes/CampoTexto), [`ListaSuspensa`](src/componentes/ListaSuspensa), [`Botao`](src/componentes/Botao) | Campos e botão do formulário |
-| [`Time`](src/componentes/Time) | Seção de um time, com a cor e as pessoas dele |
-| [`Colaborador`](src/componentes/Colaborador) | Card com foto, nome e cargo |
+| [`Banner`](src/componentes/Banner) | Top of the page |
+| [`Formulario`](src/componentes/Formulario) | The form. Keeps what was typed and sends the new person to `App` |
+| [`CampoTexto`](src/componentes/CampoTexto), [`ListaSuspensa`](src/componentes/ListaSuspensa), [`Botao`](src/componentes/Botao) | Text field, dropdown list and button of the form |
+| [`Time`](src/componentes/Time) | Section of a team, with its color and its people |
+| [`Colaborador`](src/componentes/Colaborador) | Team member card with photo, name and role |
 
-## Como executar
+## Running the project
 
-Precisa do [Node.js](https://nodejs.org) 16 ou mais novo (testado no 16.17 e no 24).
+You need [Node.js](https://nodejs.org) 16 or later (tested on 16.17 and 24).
 
 ```bash
 git clone https://github.com/Igorbrito77/Clube-ReactJS.git
@@ -49,20 +51,20 @@ npm install
 npm start
 ```
 
-A página abre em http://localhost:3000.
+The page opens at http://localhost:3000.
 
-### Com Docker
+### With Docker
 
-No Linux, com Docker e `make` instalados, dá para rodar sem instalar o Node:
+On Linux, with Docker and `make` installed, you can run it without installing Node:
 
 ```bash
 make run
 ```
 
-O comando cria a imagem, instala as dependências e inicia a página no mesmo endereço. Nas próximas vezes, basta `make server-dev`.
+The command creates the image, installs the dependencies and starts the page at the same address. After the first time, `make server-dev` is enough.
 
-## Próximos passos
+## Next steps
 
-- Guardar os cards no navegador, para não sumirem ao recarregar
-- Editar e excluir cards
-- Publicar a página
+- Save the cards in the browser, so they don't disappear on reload
+- Edit and delete cards
+- Publish the page
