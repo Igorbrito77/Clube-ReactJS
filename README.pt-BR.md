@@ -62,7 +62,7 @@ A página abre em http://localhost:3000. As mudanças nas pastas `src` e `public
 Precisa do [Node.js](https://nodejs.org) 16 ou mais novo (testado no 16.17 e no 24). A página abre no mesmo endereço:
 
 ```bash
-npm install
+npm ci
 npm start
 ```
 

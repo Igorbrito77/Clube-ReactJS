@@ -62,7 +62,7 @@ The page opens at http://localhost:3000. Changes in the `src` and `public` folde
 You need [Node.js](https://nodejs.org) 16 or later (tested on 16.17 and 24). The page opens at the same address:
 
 ```bash
-npm install
+npm ci
 npm start
 ```
 
